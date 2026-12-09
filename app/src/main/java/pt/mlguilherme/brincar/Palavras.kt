@@ -62,7 +62,7 @@ class Palavras(act: MainActivity) : Jogo(act, "palavras", "Ouvir e encontrar", 0
                     c.abanar()
                     c.txtLegenda?.text = p.nome
                     if (erros >= 2) certo.destacar()
-                    tentar("Isso é ${if (p.fem) "uma" else "um"} ${p.nome}. Onde está ${alvo.art} ${alvo.nome}?")
+                    tentar("Isto é ${if (p.fem) "uma" else "um"} ${p.nome}. Onde está ${alvo.art} ${alvo.nome}?")
                 }
             }
         }

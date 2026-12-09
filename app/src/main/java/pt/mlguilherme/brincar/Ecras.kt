@@ -109,9 +109,9 @@ class Definicoes(private val act: MainActivity) : FrameLayout(act) {
         col.addView(titulo("🐢 Velocidade da voz"))
         val vels = listOf(0.7f, 0.85f, 1.0f)
         val atual = vels.indexOfFirst { kotlin.math.abs(it - act.prefs.velocidade) < 0.01f }.coerceAtLeast(1)
-        col.addView(segmento(act, listOf("Devagar", "Normal", "Rápida"), atual) {
+        col.addView(segmento(act, listOf("Lenta", "Normal", "Rápida"), atual) {
             act.voz.definirVelocidade(vels[it])
-            act.voz.falar("Esta é a velocidade da voz.")
+            act.voz.falar("Vou falar a esta velocidade.")
         })
 
         col.addView(titulo("🧒 A criança é"))

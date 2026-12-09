@@ -60,7 +60,7 @@ class Respirar(act: MainActivity) : Jogo(act, "respirar", "Respirar", 0xFFB3E5FC
             bolha = Bolha(act)
             colocar(bolha)
             bolha.escala = 0.4f
-            instruir("Vamos respirar devagar, comigo. Cheira a flor e sopra a vela.") { atrasar(400) { ciclo() } }
+            instruir("Vamos respirar devagar comigo. Cheira a flor e sopra a vela.") { atrasar(400) { ciclo() } }
         } else {
             ciclo()
         }

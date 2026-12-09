@@ -13,7 +13,7 @@ class Memoria(act: MainActivity) : Jogo(act, "pares", "Pares", 0xFFB2EBF2.toInt(
             Item("🐸", "sapo"), Item("🐵", "macaco"), Item("🦁", "leão"), Item("🐟", "peixe"),
             Item("🐰", "coelho"), Item("🐻", "urso"), Item("🐔", "galinha"), Item("🐘", "elefante"),
         )),
-        Tema("frutos", listOf(
+        Tema("fruta", listOf(
             Item("🍎", "maçã"), Item("🍌", "banana"), Item("🍇", "uvas"), Item("🍓", "morango"),
             Item("🍊", "laranja"), Item("🍐", "pera"), Item("🍉", "melancia"), Item("🍒", "cerejas"),
             Item("🍍", "ananás"), Item("🍋", "limão"), Item("🥝", "kiwi"), Item("🍑", "pêssego"),
@@ -77,7 +77,7 @@ class Memoria(act: MainActivity) : Jogo(act, "pares", "Pares", 0xFFB2EBF2.toInt(
                     } else {
                         sons.tocar(Som.CERTO)
                         mascote.feliz()
-                        falar("Iguais!", fila = true)
+                        falar("São iguais!", fila = true)
                     }
                 } else {
                     espera = true

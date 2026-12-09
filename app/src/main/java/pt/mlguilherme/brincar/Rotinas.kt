@@ -4,43 +4,61 @@ import android.view.View
 
 class Rotinas(act: MainActivity) : Jogo(act, "rotinas", "Rotinas", 0xFFC8E6C9.toInt(), 5) {
 
-    private class Passo(val emoji: String, val texto: String)
+    private class Passo(val emoji: String, val texto: String, val fala: String)
     private class Rotina(val nome: String, val passos: List<Passo>)
 
     private val curtas = listOf(
-        Rotina("ir para a escola", listOf(
-            Passo("🎒", "pegar na mochila"), Passo("🚌", "apanhar o autocarro"), Passo("🏫", "chegar à escola"),
+        Rotina("para a escola", listOf(
+            Passo("🎒", "pegar na mochila", "pegamos na mochila"),
+            Passo("🚌", "apanhar o autocarro", "apanhamos o autocarro"),
+            Passo("🏫", "chegar à escola", "chegamos à escola"),
         )),
         Rotina("fazer um desenho", listOf(
-            Passo("📄", "pegar numa folha"), Passo("🖍️", "desenhar"), Passo("🖼️", "mostrar o desenho"),
+            Passo("📄", "pegar numa folha", "pegamos numa folha"),
+            Passo("🖍️", "desenhar", "desenhamos"),
+            Passo("🖼️", "mostrar o desenho", "mostramos o desenho"),
         )),
     )
     private val medias = listOf(
         Rotina("lavar as mãos", listOf(
-            Passo("🚰", "abrir a torneira"), Passo("🧼", "pôr sabão"),
-            Passo("👐", "esfregar as mãos"), Passo("💦", "passar as mãos por água"),
+            Passo("🚰", "molhar as mãos", "molhamos as mãos"),
+            Passo("🧼", "pôr sabão", "pomos sabão"),
+            Passo("👐", "esfregar as mãos", "esfregamos as mãos"),
+            Passo("💦", "passar as mãos por água", "passamos as mãos por água"),
         )),
         Rotina("plantar uma flor", listOf(
-            Passo("🌰", "pôr a semente na terra"), Passo("💧", "regar a terra"),
-            Passo("🌱", "nasce uma plantinha"), Passo("🌻", "cresce uma flor"),
+            Passo("🌰", "pôr a semente na terra", "pomos a semente na terra"),
+            Passo("💧", "regar a terra", "regamos a terra"),
+            Passo("🌱", "nasce uma plantinha", "nasce uma plantinha"),
+            Passo("🌻", "cresce uma flor", "cresce uma flor"),
         )),
-        Rotina("ir à casa de banho", listOf(
-            Passo("🚽", "usar a sanita"), Passo("🧻", "limpar com papel"),
-            Passo("💦", "puxar o autoclismo"), Passo("🧼", "lavar as mãos"),
+        Rotina("à casa de banho", listOf(
+            Passo("🚽", "usar a sanita", "usamos a sanita"),
+            Passo("🧻", "limpar com papel higiénico", "limpamo-nos com papel higiénico"),
+            Passo("💦", "puxar o autoclismo", "puxamos o autoclismo"),
+            Passo("🧼", "lavar as mãos", "lavamos as mãos"),
         )),
         Rotina("fazer um bolo", listOf(
-            Passo("🥚", "partir os ovos"), Passo("🥄", "mexer a massa"),
-            Passo("🎂", "o bolo fica pronto"), Passo("😋", "comer uma fatia"),
+            Passo("🥚", "partir os ovos", "partimos os ovos"),
+            Passo("🥄", "mexer a massa", "mexemos a massa"),
+            Passo("🎂", "o bolo fica pronto", "o bolo fica pronto"),
+            Passo("😋", "comer uma fatia", "comemos uma fatia"),
         )),
     )
     private val longas = listOf(
-        Rotina("preparar-nos de manhã", listOf(
-            Passo("⏰", "acordar"), Passo("🚿", "tomar banho"), Passo("👕", "vestir a roupa"),
-            Passo("🥣", "tomar o pequeno-almoço"), Passo("🎒", "ir para a escola"),
+        Rotina("começar o dia", listOf(
+            Passo("⏰", "acordar", "acordamos"),
+            Passo("🚿", "tomar banho", "tomamos banho"),
+            Passo("👕", "vestir a roupa", "vestimos a roupa"),
+            Passo("🥣", "tomar o pequeno-almoço", "tomamos o pequeno-almoço"),
+            Passo("🎒", "ir para a escola", "vamos para a escola"),
         )),
         Rotina("preparar-nos para dormir", listOf(
-            Passo("🍽️", "jantar"), Passo("🛁", "tomar banho"), Passo("📖", "ouvir uma história"),
-            Passo("💡", "apagar a luz"), Passo("😴", "dormir"),
+            Passo("🍽️", "jantar", "jantamos"),
+            Passo("🛁", "tomar banho", "tomamos banho"),
+            Passo("📖", "ouvir uma história", "ouvimos uma história"),
+            Passo("💡", "apagar a luz", "apagamos a luz"),
+            Passo("😴", "dormir", "dormimos"),
         )),
     )
     private var sessao: List<Rotina> = emptyList()
@@ -81,9 +99,9 @@ class Rotinas(act: MainActivity) : Jogo(act, "rotinas", "Rotinas", 0xFFC8E6C9.to
                     prox++
                     sons.tocar(Som.TOQUE)
                     when {
-                        prox == n -> acertou("No fim, ${p.texto}. Muito bem! Fizeste tudo pela ordem certa.")
-                        prox == 1 -> falar("Primeiro, ${p.texto}. E depois?")
-                        else -> falar("Depois, ${p.texto}. E a seguir?")
+                        prox == n -> acertou("No fim, ${p.fala}. Muito bem! Fizeste tudo pela ordem certa.")
+                        prox == 1 -> falar("Primeiro, ${p.fala}. E depois?")
+                        else -> falar("Depois, ${p.fala}. E a seguir?")
                     }
                 } else {
                     erros++

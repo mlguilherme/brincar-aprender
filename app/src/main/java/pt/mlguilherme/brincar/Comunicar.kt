@@ -31,7 +31,7 @@ class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFE1BEE7.toIn
             Item("😠", "Zangado", "Zangada", "Estou zangado.", "Estou zangada."),
             Item("😴", "Cansado", "Cansada", "Estou cansado.", "Estou cansada."),
             Item("😨", "Assustado", "Assustada", "Estou assustado.", "Estou assustada."),
-            i("🤕", "Dói-me", "Dói-me. Estou com dores."),
+            i("🤕", "Dói-me", "Dói-me aqui."),
             i("🥶", "Frio", "Tenho frio."),
             i("🥵", "Calor", "Tenho calor."),
             i("🙉", "Barulho", "Há muito barulho."),
