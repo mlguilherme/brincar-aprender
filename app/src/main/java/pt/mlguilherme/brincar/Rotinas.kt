@@ -2,7 +2,7 @@ package pt.mlguilherme.brincar
 
 import android.view.View
 
-class Rotinas(act: MainActivity) : Jogo(act, "rotinas", "Rotinas", 0xFFC8E6C9.toInt(), 5) {
+class Rotinas(act: MainActivity) : Jogo(act, "rotinas", "Rotinas", 0xFFC9D5BE.toInt(), 5) {
 
     private class Passo(val emoji: String, val texto: String, val fala: String)
     private class Rotina(val nome: String, val passos: List<Passo>)
@@ -75,7 +75,7 @@ class Rotinas(act: MainActivity) : Jogo(act, "rotinas", "Rotinas", 0xFFC8E6C9.to
         var prox = 0
 
         val slotsTxt = List(n) { textoAuto(act, "${it + 1}", 60, Cores.CINZA, true) }
-        val slots = slotsTxt.map { Cartao(act, it, " ", 0xFFF1F8E9.toInt(), 13f) }
+        val slots = slotsTxt.map { Cartao(act, it, " ", 0xFFF7EFE8.toInt(), 13f) }
 
         val certa = r.passos.indices.toList()
         var ordem = certa.shuffled()

@@ -13,6 +13,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import kotlin.math.min
@@ -43,16 +44,18 @@ object Estilo {
 }
 
 object Cores {
-    val FUNDO_CIMA = 0xFFFDF8EF.toInt()
-    val FUNDO_BAIXO = 0xFFE6F2F8.toInt()
-    val TEXTO = 0xFF34495E.toInt()
-    val TEXTO_SUAVE = 0xFF78909C.toInt()
-    val BORDA = 0xFFE0E6EA.toInt()
-    val VERDE = 0xFF4CAF50.toInt()
-    val CINZA = 0xFFB0BEC5.toInt()
-    val LARANJA = 0xFFFFA726.toInt()
-    val SELECIONADO = 0xFF90CAF9.toInt()
-    val NEUTRO = 0xFFF1F4F6.toInt()
+    val FUNDO_CIMA = 0xFFFBF5EE.toInt()
+    val FUNDO_BAIXO = 0xFFF2E2D5.toInt()
+    val TEXTO = 0xFF4A2A23.toInt()
+    val TEXTO_SUAVE = 0xFF9A7468.toInt()
+    val TITULO = 0xFF7E2F2B.toInt()
+    val BORDA = 0xFFEBDCD1.toInt()
+    val VERDE = 0xFF6F9E6A.toInt()
+    val CINZA = 0xFFC7B3A8.toInt()
+    val LARANJA = 0xFFD98B4E.toInt()
+    val SELECIONADO = 0xFFEFC0B2.toInt()
+    val NEUTRO = 0xFFF6ECE5.toInt()
+    val TERRA = 0xFFCA6249.toInt()
 }
 
 fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density + 0.5f).toInt()
@@ -69,6 +72,14 @@ fun fundoRedondo(cor: Int, raio: Float, borda: Int = 0, corBorda: Int = 0) = Gra
 }
 
 fun fundoApp() = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(Cores.FUNDO_CIMA, Cores.FUNDO_BAIXO))
+
+/** Logótipo in.Pulso com a altura [alt] em dp (escalada em tablets). */
+fun logo(ctx: Context, alt: Int) = ImageView(ctx).apply {
+    setImageResource(R.drawable.logo_inpulso)
+    adjustViewBounds = true
+    maxHeight = ctx.dpE(alt)
+    contentDescription = "in.Pulso – Co-Work Terapêutico"
+}
 
 fun escurecer(cor: Int, f: Float = 0.8f): Int =
     Color.rgb((Color.red(cor) * f).toInt(), (Color.green(cor) * f).toInt(), (Color.blue(cor) * f).toInt())
@@ -92,7 +103,8 @@ fun texto(ctx: Context, t: String, sp: Float, negrito: Boolean = false, cor: Int
     typeface = if (negrito) Estilo.negrito else Estilo.normal
 }
 
-fun botao(ctx: Context, t: String, cor: Int, tam: Float = 20f, aoTocar: () -> Unit) = texto(ctx, t, tam, true).apply {
+fun botao(ctx: Context, t: String, cor: Int, tam: Float = 20f, aoTocar: () -> Unit) =
+    texto(ctx, t, tam, true, if (cor == Cores.TERRA) Color.WHITE else Cores.TEXTO).apply {
     gravity = Gravity.CENTER
     setPadding(ctx.dpE(18), ctx.dpE(10), ctx.dpE(18), ctx.dpE(10))
     background = fundoRedondo(cor, ctx.dpE(26).toFloat(), ctx.dp(2), escurecer(cor, 0.85f))
@@ -297,7 +309,7 @@ class Painel(ctx: Context) : ViewGroup(ctx) {
     }
 }
 
-/** Botões em linha onde só um fica escolhido (ex.: Devagar / Normal / Rápida). */
+/** Botões em linha onde só um fica escolhido (ex.: Lenta / Normal / Rápida). */
 fun segmento(ctx: Context, opcoes: List<String>, escolhido: Int, aoEscolher: (Int) -> Unit): LinearLayout {
     val linha = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
     val botoes = ArrayList<TextView>()

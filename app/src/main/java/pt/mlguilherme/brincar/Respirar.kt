@@ -15,19 +15,19 @@ import kotlin.math.ceil
 import kotlin.math.min
 
 /** Cantinho da calma: cheirar a flor (inspirar) e soprar a vela (expirar). */
-class Respirar(act: MainActivity) : Jogo(act, "respirar", "Respirar", 0xFFB3E5FC.toInt(), 5) {
+class Respirar(act: MainActivity) : Jogo(act, "respirar", "Respirar", 0xFFD9CBC3.toInt(), 5) {
 
     private class Bolha(ctx: Context) : View(ctx) {
         var escala = 0.4f
             set(v) { field = v; invalidate() }
         var emoji = "🌸"
         var conta = ""
-        var corA = 0xFFB3E5FC.toInt()
-        var corB = 0xFF4FC3F7.toInt()
+        var corA = 0xFFFBE6DC.toInt()
+        var corB = 0xFFD9775F.toInt()
         private val pc = Paint(Paint.ANTI_ALIAS_FLAG)
         private val guia = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = 0x554FC3F7
+            color = 0x4DCA6249
         }
         private val pt = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
         private val pn = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -68,14 +68,14 @@ class Respirar(act: MainActivity) : Jogo(act, "respirar", "Respirar", 0xFFB3E5FC
 
     private fun ciclo() {
         bolha.emoji = "🌸"
-        bolha.corA = 0xFFE1F5FE.toInt()
-        bolha.corB = 0xFF4FC3F7.toInt()
+        bolha.corA = 0xFFFBE6DC.toInt()
+        bolha.corB = 0xFFD9775F.toInt()
         mostrar("Inspira devagar… cheira a flor 🌸")
         falar("Inspira devagar.")
         animar(0.4f, 1f, 4000) {
             bolha.emoji = "🕯️"
-            bolha.corA = 0xFFF3E5F5.toInt()
-            bolha.corB = 0xFFBA68C8.toInt()
+            bolha.corA = 0xFFF3E6DE.toInt()
+            bolha.corB = 0xFF8E3F35.toInt()
             mostrar("Expira devagar… sopra a vela 🕯️")
             falar("Expira devagar.")
             animar(1f, 0.4f, 5000) { avancar() }

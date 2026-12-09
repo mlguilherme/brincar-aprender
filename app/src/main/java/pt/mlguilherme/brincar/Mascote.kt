@@ -33,14 +33,14 @@ class Mascote(ctx: Context) : View(ctx) {
     private var olhos = 1f
     private var boca = 0f
     private val aa = Paint.ANTI_ALIAS_FLAG
-    private val corpo = Paint(aa).apply { color = 0xFF6EC6E8.toInt() }
-    private val barriga = Paint(aa).apply { color = 0xFFC4ECF8.toInt() }
+    private val corpo = Paint(aa).apply { color = 0xFFD9775F.toInt() }
+    private val barriga = Paint(aa).apply { color = 0xFFF8E1D6.toInt() }
     private val branco = Paint(aa).apply { color = Color.WHITE }
-    private val escuro = Paint(aa).apply { color = 0xFF2C3E50.toInt() }
-    private val bochecha = Paint(aa).apply { color = 0x66FF8A80 }
-    private val folha = Paint(aa).apply { color = 0xFF81C784.toInt() }
+    private val escuro = Paint(aa).apply { color = 0xFF3B2420.toInt() }
+    private val bochecha = Paint(aa).apply { color = 0x99FFC4B4.toInt() }
+    private val folha = Paint(aa).apply { color = 0xFF8FAE7E.toInt() }
     private val linha = Paint(aa).apply {
-        color = 0xFF2C3E50.toInt()
+        color = 0xFF3B2420.toInt()
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
     }
@@ -165,7 +165,7 @@ class Confetes(ctx: Context) : View(ctx) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
     private var t = 0f
-    private val cores = listOf(0xFFFFCC80, 0xFFA5D6A7, 0xFF90CAF9, 0xFFF48FB1, 0xFFCE93D8, 0xFFFFF59D).map { it.toInt() }
+    private val cores = listOf(0xFFCA6249, 0xFFE5A99B, 0xFFC98B55, 0xFFEAD7C3, 0xFF8FA88A, 0xFFF2C9A0).map { it.toInt() }
     private val dur = 3.2f
 
     fun lancar() {

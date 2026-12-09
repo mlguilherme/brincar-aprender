@@ -1,6 +1,6 @@
 package pt.mlguilherme.brincar
 
-class Contar(act: MainActivity) : Jogo(act, "contar", "Contar", 0xFFFFF59D.toInt(), 6) {
+class Contar(act: MainActivity) : Jogo(act, "contar", "Contar", 0xFFEDD3A3.toInt(), 6) {
 
     private class Obj(val emoji: String, val sing: String, val plural: String, val fem: Boolean)
 
@@ -55,7 +55,7 @@ class Contar(act: MainActivity) : Jogo(act, "contar", "Contar", 0xFFFFF59D.toInt
         }
 
         val opcoes = (maxOf(1, n - 2)..minOf(10, n + 2)).filter { it != n }.shuffled().take(2).plus(n).sorted()
-        val botoes = opcoes.map { Cartao(act, textoAuto(act, it.toString(), 120, Cores.TEXTO, true), null, 0xFFE3F2FD.toInt()) }
+        val botoes = opcoes.map { Cartao(act, textoAuto(act, it.toString(), 120, Cores.TITULO, true), null, 0xFFF6E3D6.toInt()) }
         val certo = botoes[opcoes.indexOf(n)]
         botoes.forEachIndexed { k, b ->
             b.setOnClickListener {

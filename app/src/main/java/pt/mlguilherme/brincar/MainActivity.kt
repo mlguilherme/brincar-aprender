@@ -3,13 +3,19 @@ package pt.mlguilherme.brincar
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
 
 class MainActivity : Activity() {
     lateinit var prefs: Prefs
@@ -20,6 +26,7 @@ class MainActivity : Activity() {
         private set
     private lateinit var raiz: FrameLayout
     private var jogo: Jogo? = null
+    private var menu: MenuView? = null
     private var noMenu = true
     private var avisoMostrado = false
 
@@ -32,12 +39,51 @@ class MainActivity : Activity() {
         raiz = FrameLayout(this)
         setContentView(raiz)
         mostrarMenu()
-        voz.falar("Olá! Eu sou o Lumi. Escolhe um jogo.")
+        if (savedInstanceState == null) mostrarInicio()
+    }
+
+    private fun mostrarInicio() {
+        val inicio = ScrollView(this).apply {
+            isFillViewport = true
+            background = GradientDrawable().apply {
+                gradientType = GradientDrawable.RADIAL_GRADIENT
+                colors = intArrayOf(Color.WHITE, 0xFFFBF3EB.toInt(), 0xFFEFD9CA.toInt())
+                setGradientCenter(0.5f, 0.3f)
+                gradientRadius = maxOf(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels) * 0.9f
+            }
+            isClickable = true
+        }
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            val p = dp(20)
+            setPadding(p, p, p, p)
+        }
+        inicio.addView(col)
+        val m = dpE(7)
+        fun centro() = LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setMargins(0, m, 0, m)
+        }
+        col.addView(logo(this, 150), centro())
+        col.addView(Mascote(this), LinearLayout.LayoutParams(dpE(150), dpE(150)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setMargins(0, m, 0, m)
+        })
+        col.addView(texto(this, "Brincar e Aprender", 27f, true, Cores.TITULO).apply { gravity = Gravity.CENTER }, centro())
+        col.addView(texto(this, "Jogos calmos para aprender, comunicar e brincar.", 16f, false, Cores.TEXTO_SUAVE).apply {
+            gravity = Gravity.CENTER
+        }, centro())
+        col.addView(botao(this, "▶  Vamos brincar!", Cores.TERRA, 24f) {
+            raiz.removeView(inicio)
+            menu?.saudar()
+        }, centro())
+        raiz.addView(inicio)
     }
 
     fun mostrarMenu() {
         fecharAtual()
-        raiz.addView(MenuView(this))
+        menu = MenuView(this).also { raiz.addView(it) }
         noMenu = true
     }
 
@@ -58,6 +104,7 @@ class MainActivity : Activity() {
     private fun fecharAtual() {
         jogo?.sair()
         jogo = null
+        menu = null
         voz.parar()
         voz.aoFalar = null
         raiz.removeAllViews()

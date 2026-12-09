@@ -63,7 +63,7 @@ class FormaView(ctx: Context, private val forma: Int, cor: Int) : View(ctx) {
     }
 }
 
-class CoresFormas(act: MainActivity) : Jogo(act, "formas", "Cores e formas", 0xFFBBDEFB.toInt(), 6) {
+class CoresFormas(act: MainActivity) : Jogo(act, "formas", "Cores e formas", 0xFFE6CBA6.toInt(), 6) {
 
     private class Forma(val nome: String, val fem: Boolean) {
         val art get() = if (fem) "a" else "o"

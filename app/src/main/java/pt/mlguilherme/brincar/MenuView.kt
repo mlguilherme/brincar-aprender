@@ -35,24 +35,24 @@ class MenuView(private val act: MainActivity) : FrameLayout(act) {
             setPadding(act.dpE(6), 0, act.dpE(6), 0)
         }
         titulos.addView(texto(act, "Olá! Vamos brincar?", 17f, false, Cores.TEXTO_SUAVE))
-        titulos.addView(texto(act, "Brincar e Aprender", 27f, true).apply { maxLines = 2 })
+        titulos.addView(texto(act, "Brincar e Aprender", 27f, true, Cores.TITULO).apply { maxLines = 2 })
         topo.addView(titulos, lp(0, WRAP_CONTENT, 1f))
 
-        val premios = botao(act, "⭐ ${act.prefs.estrelas}", 0xFFFFF3C4.toInt(), 20f) { act.mostrarEcra(Premios(act)) }
+        val premios = botao(act, "⭐ ${act.prefs.estrelas}", 0xFFF3DFCB.toInt(), 20f) { act.mostrarEcra(Premios(act)) }
         premios.contentDescription = "Os meus autocolantes"
         topo.addView(premios, lp(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = act.dpE(8) })
         topo.addView(botaoPais())
         col.addView(topo, lp(MATCH_PARENT, WRAP_CONTENT))
 
         val opcoes = listOf(
-            Opcao("emocoes", "😊", "Emoções", 0xFFFFE0B2.toInt()) { Emocoes(act) },
-            Opcao("palavras", "👂", "Ouvir e encontrar", 0xFFFFCDD2.toInt()) { Palavras(act) },
-            Opcao("formas", "🔺", "Cores e formas", 0xFFBBDEFB.toInt()) { CoresFormas(act) },
-            Opcao("pares", "🐶", "Pares", 0xFFB2EBF2.toInt()) { Memoria(act) },
-            Opcao("contar", "🍎", "Contar", 0xFFFFF59D.toInt()) { Contar(act) },
-            Opcao("rotinas", "🎒", "Rotinas", 0xFFC8E6C9.toInt()) { Rotinas(act) },
-            Opcao("falar", "💬", "Falar", 0xFFE1BEE7.toInt()) { Comunicar(act) },
-            Opcao("respirar", "🌸", "Respirar", 0xFFB3E5FC.toInt()) { Respirar(act) },
+            Opcao("emocoes", "😊", "Emoções", 0xFFF6D5C7.toInt()) { Emocoes(act) },
+            Opcao("palavras", "👂", "Ouvir e encontrar", 0xFFF2CFCB.toInt()) { Palavras(act) },
+            Opcao("formas", "🔺", "Cores e formas", 0xFFEEDCC4.toInt()) { CoresFormas(act) },
+            Opcao("pares", "🐶", "Pares", 0xFFE9D5CC.toInt()) { Memoria(act) },
+            Opcao("contar", "🍎", "Contar", 0xFFF4E2C2.toInt()) { Contar(act) },
+            Opcao("rotinas", "🎒", "Rotinas", 0xFFDCE3D3.toInt()) { Rotinas(act) },
+            Opcao("falar", "💬", "Falar", 0xFFEBD3D6.toInt()) { Comunicar(act) },
+            Opcao("respirar", "🌸", "Respirar", 0xFFE6DDD8.toInt()) { Respirar(act) },
         )
         val cartoes = opcoes.map { o ->
             Cartao(act, textoAuto(act, o.emoji), o.nome, o.cor, 19f).apply {
@@ -69,8 +69,17 @@ class MenuView(private val act: MainActivity) : FrameLayout(act) {
         val grelha = Grelha(act, 1.05f).com(cartoes)
         grelha.setPadding(act.dpE(6), 0, act.dpE(6), act.dpE(10))
         col.addView(grelha, lp(MATCH_PARENT, 0, 1f))
+        col.addView(logo(act, 46), lp(WRAP_CONTENT, WRAP_CONTENT).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setMargins(0, act.dpE(2), 0, act.dpE(8))
+        })
 
         act.voz.aoFalar = { mascote.falando = it }
+    }
+
+    fun saudar() {
+        mascote.feliz()
+        act.voz.falar("Olá! Eu sou o Lumi. Escolhe um jogo.")
     }
 
     /** Área dos pais: é preciso manter premido, para as crianças não mudarem as definições sem querer. */

@@ -2,6 +2,7 @@ package pt.mlguilherme.brincar
 
 import android.app.AlertDialog
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.speech.tts.Voice
 import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -34,7 +35,11 @@ object Autocolantes {
 private fun barraEcra(act: MainActivity, titulo: String, cor: Int) = LinearLayout(act).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
-    setBackgroundColor(cor)
+    val r = act.dpE(24).toFloat()
+    background = GradientDrawable().apply {
+        setColor(cor)
+        cornerRadii = floatArrayOf(0f, 0f, 0f, 0f, r, r, r, r)
+    }
     setPadding(act.dpE(10), act.dpE(8), act.dpE(14), act.dpE(8))
     elevation = act.dp(3).toFloat()
     addView(botaoRedondo(act, "🏠") { act.mostrarMenu() })
@@ -47,7 +52,7 @@ class Premios(act: MainActivity) : FrameLayout(act) {
         background = fundoApp()
         val col = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
         addView(col)
-        col.addView(barraEcra(act, "Os meus autocolantes", 0xFFFFF3C4.toInt()), lp(MATCH_PARENT, WRAP_CONTENT))
+        col.addView(barraEcra(act, "Os meus autocolantes", 0xFFF3DFCB.toInt()), lp(MATCH_PARENT, WRAP_CONTENT))
         val total = act.prefs.estrelas
         val ganhos = minOf(total, Autocolantes.lista.size)
         val msg = when (total) {
@@ -71,7 +76,7 @@ class Premios(act: MainActivity) : FrameLayout(act) {
                     }
                 }
             } else {
-                Cartao(act, textoAuto(act, "?", 80, Color.WHITE, true), null, 0xFFCFD8DC.toInt()).apply { alpha = 0.7f }
+                Cartao(act, textoAuto(act, "?", 80, Color.WHITE, true), null, 0xFFDCC6BA.toInt()).apply { alpha = 0.7f }
             }
         }
         val g = Grelha(act, 1f, act.dpE(4)).com(cartoes)
@@ -90,7 +95,7 @@ class Definicoes(private val act: MainActivity) : FrameLayout(act) {
         background = fundoApp()
         val raiz = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
         addView(raiz)
-        raiz.addView(barraEcra(act, "Área dos pais", 0xFFECEFF1.toInt()), lp(MATCH_PARENT, WRAP_CONTENT))
+        raiz.addView(barraEcra(act, "Área dos pais", 0xFFEFE2D8.toInt()), lp(MATCH_PARENT, WRAP_CONTENT))
         val rolar = ScrollView(act)
         raiz.addView(rolar, lp(MATCH_PARENT, 0, 1f))
         val col = LinearLayout(act).apply {
@@ -135,7 +140,7 @@ class Definicoes(private val act: MainActivity) : FrameLayout(act) {
         col.addView(titulo("⭐ Progresso"))
         val txtEstrelas = texto(act, "Estrelas ganhas: ${act.prefs.estrelas}", 17f)
         col.addView(txtEstrelas)
-        col.addView(botao(act, "Repor estrelas e autocolantes", 0xFFFFE0E0.toInt(), 17f) {
+        col.addView(botao(act, "Repor estrelas e autocolantes", 0xFFF4CFC5.toInt(), 17f) {
             AlertDialog.Builder(act)
                 .setTitle("Repor progresso?")
                 .setMessage("As estrelas e os autocolantes vão voltar a zero.")
@@ -148,6 +153,7 @@ class Definicoes(private val act: MainActivity) : FrameLayout(act) {
         }, margem())
 
         col.addView(titulo("ℹ️ Sobre esta aplicação"))
+        col.addView(logo(act, 70), lp(WRAP_CONTENT, WRAP_CONTENT).apply { setMargins(0, act.dpE(2), 0, act.dpE(8)) })
         col.addView(texto(act,
             "Pensada para crianças no espetro do autismo:\n\n" +
                 "• Sem limite de tempo, sem pontos perdidos e sem sons de erro.\n" +
@@ -192,7 +198,7 @@ class Definicoes(private val act: MainActivity) : FrameLayout(act) {
         }
     }
 
-    private fun titulo(t: String) = texto(act, t, 20f, true).apply {
+    private fun titulo(t: String) = texto(act, t, 20f, true, Cores.TITULO).apply {
         setPadding(0, act.dpE(18), 0, act.dpE(6))
     }
 

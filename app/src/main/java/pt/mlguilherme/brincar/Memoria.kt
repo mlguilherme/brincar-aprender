@@ -2,7 +2,7 @@ package pt.mlguilherme.brincar
 
 import android.graphics.Color
 
-class Memoria(act: MainActivity) : Jogo(act, "pares", "Pares", 0xFFB2EBF2.toInt(), 3) {
+class Memoria(act: MainActivity) : Jogo(act, "pares", "Pares", 0xFFDDBFB2.toInt(), 3) {
 
     private class Item(val emoji: String, val nome: String)
     private class Tema(val nome: String, val itens: List<Item>)
@@ -24,7 +24,7 @@ class Memoria(act: MainActivity) : Jogo(act, "pares", "Pares", 0xFFB2EBF2.toInt(
             Item("🚒", "carro dos bombeiros"), Item("🚑", "ambulância"), Item("🚜", "trator"), Item("🏍️", "mota"),
         )),
     )
-    private val corVerso = 0xFF4DB6AC.toInt()
+    private val corVerso = Cores.TERRA
     private var ordemTemas: List<Tema> = emptyList()
 
     override fun preparar() {

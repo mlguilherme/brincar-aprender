@@ -1,7 +1,7 @@
 package pt.mlguilherme.brincar
 
 /** Ouvir e encontrar: compreensão de palavras (vocabulário recetivo). */
-class Palavras(act: MainActivity) : Jogo(act, "palavras", "Ouvir e encontrar", 0xFFFFCDD2.toInt(), 6) {
+class Palavras(act: MainActivity) : Jogo(act, "palavras", "Ouvir e encontrar", 0xFFEBB8B1.toInt(), 6) {
 
     private class P(val emoji: String, val nome: String, val fem: Boolean) {
         val art get() = if (fem) "a" else "o"

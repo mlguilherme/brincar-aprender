@@ -6,7 +6,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 
 /** Quadro de comunicação: tocar num cartão diz a frase em voz alta. */
-class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFE1BEE7.toInt(), 0) {
+class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFDFBDC2.toInt(), 0) {
 
     private class Item(val emoji: String, val rotM: String, val rotF: String, val fraseM: String, val fraseF: String)
     private class Aba(val nome: String, val cor: Int, val itens: List<Item>)
@@ -14,7 +14,7 @@ class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFE1BEE7.toIn
     private fun i(e: String, r: String, f: String) = Item(e, r, r, f, f)
 
     private val abas = listOf(
-        Aba("🙋 Quero", 0xFFE3F2FD.toInt(), listOf(
+        Aba("🙋 Quero", 0xFFF6E3D6.toInt(), listOf(
             i("💧", "Água", "Quero água, por favor."),
             i("🍎", "Comer", "Tenho fome."),
             i("⚽", "Brincar", "Quero brincar."),
@@ -25,7 +25,7 @@ class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFE1BEE7.toIn
             i("🌳", "Lá fora", "Quero ir lá para fora."),
             i("🏠", "Casa", "Quero ir para casa."),
         )),
-        Aba("💛 Sinto", 0xFFFFF8E1.toInt(), listOf(
+        Aba("💛 Sinto", 0xFFF5E8D2.toInt(), listOf(
             i("😊", "Feliz", "Estou feliz."),
             i("😢", "Triste", "Estou triste."),
             Item("😠", "Zangado", "Zangada", "Estou zangado.", "Estou zangada."),
@@ -36,7 +36,7 @@ class Comunicar(act: MainActivity) : Jogo(act, "falar", "Falar", 0xFFE1BEE7.toIn
             i("🥵", "Calor", "Tenho calor."),
             i("🙉", "Barulho", "Há muito barulho."),
         )),
-        Aba("💬 Preciso", 0xFFF3E5F5.toInt(), listOf(
+        Aba("💬 Preciso", 0xFFF0DDE0.toInt(), listOf(
             i("🆘", "Ajuda", "Preciso de ajuda, por favor."),
             i("✋", "Pausa", "Preciso de uma pausa."),
             i("👍", "Sim", "Sim."),

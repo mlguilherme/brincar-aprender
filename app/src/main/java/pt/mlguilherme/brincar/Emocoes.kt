@@ -1,6 +1,6 @@
 package pt.mlguilherme.brincar
 
-class Emocoes(act: MainActivity) : Jogo(act, "emocoes", "Emoções", 0xFFFFD8A8.toInt(), 6) {
+class Emocoes(act: MainActivity) : Jogo(act, "emocoes", "Emoções", 0xFFF1C4B2.toInt(), 6) {
 
     private class Emo(val emoji: String, val m: String, val f: String, val positiva: Boolean)
     private class Sit(val cena: String, val texto: String, val nome: String, val fem: Boolean, val emo: Int)

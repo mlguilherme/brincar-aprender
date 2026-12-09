@@ -184,7 +184,7 @@ abstract class Jogo(
         mostrar("Muito bem!")
 
         val veu = FrameLayout(act).apply {
-            setBackgroundColor(0xB3EAF2F7.toInt())
+            setBackgroundColor(0xC7FBF2EA.toInt())
             isClickable = true
         }
         val cartao = LinearLayout(act).apply {
@@ -196,16 +196,16 @@ abstract class Jogo(
             setPadding(p, p, p, p)
         }
         cartao.addView(Mascote(act).apply { cara = Mascote.Cara.FELIZ }, lp(act.dpE(110), act.dpE(110)))
-        cartao.addView(texto(act, "Muito bem!", 34f, true))
+        cartao.addView(texto(act, "Muito bem!", 34f, true, Cores.TERRA))
         cartao.addView(texto(act, "Ganhaste um autocolante:", 19f, false, Cores.TEXTO_SUAVE),
             lp(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = act.dp(6) })
         val stk = texto(act, premio.emoji, 70f)
         cartao.addView(stk)
         cartao.addView(texto(act, premio.nome.replaceFirstChar { it.uppercase() }, 21f, true))
         val m = act.dpE(6)
-        cartao.addView(botao(act, "🔁  Jogar outra vez", 0xFFC8E6C9.toInt()) { comecar() },
+        cartao.addView(botao(act, "🔁  Jogar outra vez", Cores.TERRA) { comecar() },
             lp(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(m, m * 3, m, m) })
-        cartao.addView(botao(act, "🎮  Escolher outro jogo", 0xFFBBDEFB.toInt()) { act.mostrarMenu() },
+        cartao.addView(botao(act, "🎮  Escolher outro jogo", 0xFFF3E4D8.toInt()) { act.mostrarMenu() },
             lp(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(m, m, m, m) })
         val rolar = ScrollView(act).apply { isFillViewport = true }
         val centro = FrameLayout(act).apply { setPadding(m * 2, m * 2, m * 2, m * 2) }
@@ -222,6 +222,6 @@ abstract class Jogo(
             addView(c)
             c.lancar()
         }
-        falar("Muito bem! Ganhaste ${premio.nome}!")
+        falar("Muito bem! Ganhaste um autocolante: ${premio.nome}!")
     }
 }
